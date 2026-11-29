@@ -18,7 +18,7 @@ test_infra:
 	bats tests/unit/test_infra_files.bats
 
 lint:
-	shellcheck scripts/*.sh .github/scripts/*.sh
+	shellcheck scripts/*.sh
 	actionlint
 	zizmor --offline .github/workflows/
 

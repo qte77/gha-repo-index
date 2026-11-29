@@ -73,8 +73,37 @@ setup() {
 
 # --- CI & cleanup ---
 
-@test ".github/scripts/delete_branch_pr_tag.sh exists and is executable" {
-  [ -x "$REPO_ROOT/.github/scripts/delete_branch_pr_tag.sh" ]
+@test "no tag-deleting cleanup script (the reusables never delete tags, qte77/.github#23)" {
+  [ ! -e "$REPO_ROOT/.github/scripts/delete_branch_pr_tag.sh" ]
+}
+
+@test "release workflows call the qte77/.github reusables" {
+  grep -qE 'uses: qte77/\.github/\.github/workflows/bump-version\.yml@[0-9a-f]{40}' "$REPO_ROOT/.github/workflows/bump-version.yml"
+  grep -qE 'uses: qte77/\.github/\.github/workflows/tag-release\.yml@[0-9a-f]{40}' "$REPO_ROOT/.github/workflows/tag-release.yml"
+  grep -qE 'uses: qte77/\.github/\.github/workflows/publish-release\.yml@[0-9a-f]{40}' "$REPO_ROOT/.github/workflows/tag-release.yml"
+  grep -qE 'uses: qte77/\.github/\.github/workflows/publish-release\.yml@[0-9a-f]{40}' "$REPO_ROOT/.github/workflows/publish-release.yml"
+}
+
+@test "floating major tag moves only for the highest release tag, after the vX.Y.Z guard" {
+  # One vX.Y.Z guard in tag-release.yml's move job; two in publish-release.yml (validate
+  # and move job), so a deleted move-job guard is caught even though validate's stays.
+  [ "$(grep -cF '[[ "$TAG" =~ ^v[0-9]+' "$REPO_ROOT/.github/workflows/tag-release.yml")" -eq 1 ]
+  [ "$(grep -cF '[[ "$TAG" =~ ^v[0-9]+' "$REPO_ROOT/.github/workflows/publish-release.yml")" -eq 2 ]
+  for f in tag-release.yml publish-release.yml; do
+    wf="$REPO_ROOT/.github/workflows/$f"
+    [ -f "$wf" ]
+    guard=$(grep -nF '[[ "$TAG" =~ ^v[0-9]+' "$wf" | tail -1 | cut -d: -f1)
+    major=$(grep -nF 'MAJOR="${TAG%%.*}"' "$wf" | cut -d: -f1)
+    highest=$(grep -nF 'if [ "$TAG" != "$HIGHEST" ]; then' "$wf" | cut -d: -f1)
+    sha=$(grep -nF 'commits/$TAG' "$wf" | cut -d: -f1)
+    [ -n "$guard" ]
+    [ -n "$major" ]
+    [ -n "$highest" ]
+    [ -n "$sha" ]
+    [ "$guard" -lt "$major" ]
+    [ "$major" -lt "$highest" ]
+    [ "$highest" -lt "$sha" ]
+  done
 }
 
 @test ".github/workflows/test.yml exists" {

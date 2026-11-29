@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- `.github/scripts/delete_branch_pr_tag.sh`: no workflow called it, and the reusables never delete tags
+
 ### Fixed
 
 - AI summaries work again after the GitHub Models retirement (2026-07-30, #20):
@@ -26,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Release workflows on the `qte77/.github` reusables, pinned to the v0.1.2 tag commit (#18). `bump-version.yml`
+  (dispatch) opens a signed bump PR with bump-my-version 1.8.1; `tag-release.yml` tags `vX.Y.Z` on main after
+  that PR merges, publishes the GitHub Release and moves `v0` to the tag's commit, only when the tag is the
+  highest `v0.Y.Z` tag; `publish-release.yml` re-publishes a given `vX.Y.Z` tag. Releases were made by hand before
 - `.github/workflows/test.yml`: `action-smoke` job runs the composite action on every PR and
   checks `index.json` and that `REPO_REGISTRY.md` lists this repo, so changes to `action.yaml` are exercised by CI
 - Composite action with auto-discover via `gh repo list --limit 200`
