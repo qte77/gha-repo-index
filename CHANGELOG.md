@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD024 -->
 # Changelog
 
 All notable changes to this project will be documented in this file.
@@ -6,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Release workflows on the `qte77/.github` reusables, pinned to the v0.1.2 tag commit (#18). `bump-version.yml`
+  (dispatch) opens a signed bump PR with bump-my-version 1.8.1; `tag-release.yml` tags `vX.Y.Z` on main after
+  that PR merges, publishes the GitHub Release and moves `v0` to the tag's commit, only when the tag is the
+  highest `v0.Y.Z` tag; `publish-release.yml` re-publishes a given `vX.Y.Z` tag. Releases were made by hand before
+
+### Removed
+
+- `.github/scripts/delete_branch_pr_tag.sh`: no workflow called it, and the reusables never delete tags
 
 ### Fixed
 
