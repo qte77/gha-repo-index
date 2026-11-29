@@ -85,6 +85,10 @@ setup() {
 }
 
 @test "floating major tag moves only for the highest release tag, after the vX.Y.Z guard" {
+  # One vX.Y.Z guard in tag-release.yml's move job; two in publish-release.yml (validate
+  # and move job), so a deleted move-job guard is caught even though validate's stays.
+  [ "$(grep -cF '[[ "$TAG" =~ ^v[0-9]+' "$REPO_ROOT/.github/workflows/tag-release.yml")" -eq 1 ]
+  [ "$(grep -cF '[[ "$TAG" =~ ^v[0-9]+' "$REPO_ROOT/.github/workflows/publish-release.yml")" -eq 2 ]
   for f in tag-release.yml publish-release.yml; do
     wf="$REPO_ROOT/.github/workflows/$f"
     [ -f "$wf" ]
