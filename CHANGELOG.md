@@ -52,3 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `lint-actions` gate (actionlint + yamllint + zizmor) on push/PR/dispatch to `main`
 - `Makefile`: wire `actionlint` and `zizmor` into the `lint` target (previously
   install-only in `setup_dev`) and install `zizmor` there too
+
+### Changed
+
+- Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `lint-actions.yml`, `publish-release.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84)
