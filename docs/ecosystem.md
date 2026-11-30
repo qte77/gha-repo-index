@@ -1,12 +1,13 @@
 # GHA Ecosystem Interplay
 
 `gha-repo-index` sits in the **OBSERVE** layer alongside `gha-arbitrary-repo-timeline`:
+
 - **Index** = what repos ARE (static: structure, stack, purpose)
 - **Timeline** = what repos DO (dynamic: issues, PRs, commits over time)
 
 ## Data Flow
 
-```
+```text
 gha-repo-index reads:
   ├── gh repo list (bulk metadata, 1 API call)
   ├── gh api repos/.../contents (file tree per repo)
@@ -28,7 +29,7 @@ Future: other GHAs consume index.json (opt-in, one at a time):
 
 ## GHA Hierarchy
 
-```
+```text
 ┌─── OBSERVE ──────────────────────────────────────────┐
 │                                                       │
 │  gha-repo-index (NEW)      gha-arbitrary-repo-timeline│
