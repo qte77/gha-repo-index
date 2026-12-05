@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `README.md`: usage example, inputs table, output files, ecosystem position and development commands (#4); notes that `REPOS`, `COMMITTER_NAME`, `COMMITTER_EMAIL` and `CREATE_PR` are declared but not yet used
 - Release workflows on the `qte77/.github` reusables, pinned to the v0.1.2 tag commit (#18). `bump-version.yml`
   (dispatch) opens a signed bump PR with bump-my-version 1.8.1; `tag-release.yml` tags `vX.Y.Z` on main after
   that PR merges, publishes the GitHub Release and moves `v0` to the tag's commit, only when the tag is the
