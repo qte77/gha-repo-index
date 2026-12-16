@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `scripts/collect-repo-metadata.sh`: `AGENTS.md` counts as a key file, next to `CLAUDE.md`. A repo that keeps its
+  agent instructions only in `AGENTS.md` showed no agent file before
 - `README.md`: usage example, inputs table, output files, ecosystem position and development commands (#4); notes that `REPOS`, `COMMITTER_NAME`, `COMMITTER_EMAIL` and `CREATE_PR` are declared but not yet used
 - Release workflows on the `qte77/.github` reusables, pinned to the v0.1.2 tag commit (#18). `bump-version.yml`
   (dispatch) opens a signed bump PR with bump-my-version 1.8.1; `tag-release.yml` tags `vX.Y.Z` on main after

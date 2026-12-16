@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Key files that indicate project type or are useful for agent context
 KEY_FILE_PATTERNS=(
-  "CLAUDE.md" "action.yaml" "action.yml"
+  "AGENTS.md" "CLAUDE.md" "action.yaml" "action.yml"
   "Cargo.toml" "pyproject.toml" "package.json" "go.mod"
   "Dockerfile" "Makefile" ".devcontainer"
 )

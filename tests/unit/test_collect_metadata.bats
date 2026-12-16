@@ -82,6 +82,15 @@ teardown() {
   [[ "$(echo "$result" | jq -r '.keyFiles[]' | grep -c 'Cargo.toml')" -eq 1 ]]
 }
 
+@test "collect_per_repo_metadata detects AGENTS.md" {
+  # ARRANGE
+  export GH_MOCK_CONTENTS_JSON="$REPO_ROOT/tests/fixtures/repo_contents.json"
+  # ACT
+  result=$(collect_per_repo_metadata "qte77/rtk")
+  # ASSERT
+  echo "$result" | jq -e '.keyFiles[] | select(. == "AGENTS.md")' > /dev/null
+}
+
 @test "collect_per_repo_metadata detects CLAUDE.md" {
   # ARRANGE
   export GH_MOCK_CONTENTS_JSON="$REPO_ROOT/tests/fixtures/repo_contents.json"
