@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/collect-repo-metadata.sh`: `AGENTS.md` counts as a key file, next to `CLAUDE.md`. A repo that keeps its
+  agent instructions only in `AGENTS.md` showed no agent file before
+
 ### Removed
 
 - `.github/scripts/delete_branch_pr_tag.sh`: no workflow called it, and the reusables never delete tags

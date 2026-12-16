@@ -1,5 +1,6 @@
 [
   {"name": "Cargo.toml", "type": "file"},
+  {"name": "AGENTS.md", "type": "file"},
   {"name": "CLAUDE.md", "type": "file"},
   {"name": "Makefile", "type": "file"},
   {"name": "README.md", "type": "file"},
