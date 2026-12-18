@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Overview table sorted by last push date
 - BATS test suite (70 tests) with `gh_mock.bash` infrastructure
 - GHA ecosystem documentation (`docs/ecosystem.md`)
-- `dependabot.yml` with weekly grouped `github-actions` updates
+- `dependabot.yml` with monthly grouped `github-actions` updates, major versions included
 - `.github/workflows/codeql.yml`: CodeQL code scanning (`actions` language,
   matching the SHA-pinned variant used by sibling `gha-*` repos), closing the
   gap where this repo was the sole `gha-*` outlier without one
